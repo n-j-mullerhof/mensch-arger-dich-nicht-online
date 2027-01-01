@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mensch ärgere dich nicht</title>
+<meta name="description" content="Tap to join the game. Two to four players, each on their own phone.">
+<meta property="og:title" content="Mensch ärgere dich nicht">
+<meta property="og:description" content="Tap to join the game. Two to four players, each on their own phone.">
+<meta name="theme-color" content="#8f1420">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="home" hidden>
+  <div id="art"></div>
+  <h1>Mensch ärgere dich nicht</h1>
+  <p>Start a game and send the link to your friends. Everyone plays on their own phone.</p>
+  <button class="big" id="create">Start a new game</button>
+  <button class="plain" id="resume" hidden></button>
+</main>
+
+<main id="room" hidden>
+  <header><h2>Mensch ärgere dich nicht</h2><button id="sound" aria-label="Sound on or off"></button></header>
+  <div class="row" id="top"></div>
+  <div id="wrap"><svg id="board" viewBox="-.25 -.25 11.5 11.5" role="img" aria-label="Game board"></svg><div id="shout" aria-hidden="true"></div></div>
+  <div class="row" id="bottom"></div>
+  <section id="lobby" hidden>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="12" autocomplete="off" placeholder="Name">
+    <div id="pick" role="group" aria-label="Choose your colour"></div>
+    <button class="big" id="share">Send link to friends</button>
+    <button class="big alt" id="start" hidden>Start game</button>
+    <p id="lobbyNote" aria-live="polite"></p>
+  </section>
+  <section id="tray" hidden>
+    <p id="status" aria-live="polite"></p>
+    <div id="controls">
+      <div id="scene"><div id="die"></div></div>
+      <button class="big" id="roll">Roll the dice</button>
+    </div>
+    <div id="extra"></div>
+    <div id="react" role="group" aria-label="Send a reaction"></div>
+  </section>
+</main>
+
+<main id="gone" hidden>
+  <h1>This game no longer exists</h1>
+  <p>Games disappear when the server restarts or after a week without play.</p>
+  <button class="big" id="again">Start a new game</button>
+</main>
+<div id="toast" role="status"></div>
+<div id="offline" hidden>Connecting… this can take up to a minute the first time</div>
+<script src="/game.js"></script>
+</body>
+</html>
