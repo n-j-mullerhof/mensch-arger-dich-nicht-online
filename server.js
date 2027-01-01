@@ -5,6 +5,7 @@ const R = require('./rules');
 
 const PUB = path.join(__dirname, 'public'), SAVE = process.env.SAVE || path.join(__dirname, 'games.json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png' };
+const BUILD = crypto.createHash('sha1').update(fs.readdirSync(PUB).sort().map(f => fs.readFileSync(path.join(PUB, f), 'base64')).join()).digest('hex').slice(0, 10);
 const rooms = new Map();   // code -> {code, seen, v, seats:[{name,key}|null x4], game|null}
 const socks = new Map();   // code -> Set(ws)
 
@@ -37,7 +38,7 @@ const seatOf = (r, k) => r.seats.findIndex(s => s && s.key === k);
 const host = r => { const on = r.seats.filter(s => s && online(r, s.key)).sort((a, b) => a.at - b.at)[0]; return on ? r.seats.indexOf(on) : -1; };
 
 function view(r, k) {
-  return { t: 'state', code: r.code, v: r.v, me: seatOf(r, k), host: host(r), game: r.game,
+  return { t: 'state', build: BUILD, code: r.code, v: r.v, me: seatOf(r, k), host: host(r), game: r.game,
     idle: Date.now() - (r.acted || 0), seats: r.seats.map(s => s && { name: s.name, on: online(r, s.key) }) };
 }
 function send(w, o) { if (w.readyState === 1) w.send(JSON.stringify(o)); }
@@ -108,9 +109,13 @@ wss.on('connection', w => {
       return cast(r);
     }
     const r = w.room; if (!r) return;
-    if (m.t === 'react') {
-      const s = seatOf(r, w.key);
-      if (s >= 0 && Number.isInteger(m.n) && m.n >= 0 && m.n < 4) for (const o of socks.get(r.code)) send(o, { t: 'react', seat: s, n: m.n });
+    if (m.t === 'react' || m.t === 'throw') {
+      const s = seatOf(r, w.key), now = Date.now();
+      if (s < 0 || now - (w.fun || 0) < 250) return;
+      const ok = m.t === 'react' ? Number.isInteger(m.n) && m.n >= 0 && m.n < 8 : Number.isInteger(m.to) && m.to !== s && r.seats[m.to];
+      if (!ok) return;
+      w.fun = now;
+      for (const o of socks.get(r.code)) send(o, m.t === 'react' ? { t: 'react', seat: s, n: m.n } : { t: 'throw', seat: s, to: m.to });
       return;
     }
     if (Object.hasOwn(act, m.t)) { act[m.t](r, w, m); cast(r); }

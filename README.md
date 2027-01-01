@@ -4,6 +4,7 @@ Online board game for 2 to 4 players, each on their own phone. One player starts
 
 - `server.js`: serves the page, runs the games over WebSocket and rolls the dice
 - `rules.js`: the game rules
+- `public/game.js`: board, input and connection; `public/fx.js`: pieces, emotes, effects and sound
 - `public/`: the page (fonts: Lilita One and Nunito, SIL Open Font License)
 - `test.js`: rule checks and 3,000 simulated games
 

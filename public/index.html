@@ -22,7 +22,7 @@
 <main id="room" hidden>
   <header><h2>Mensch ärgere dich nicht</h2><button id="sound" aria-label="Sound on or off"></button></header>
   <div class="row" id="top"></div>
-  <div id="wrap"><svg id="board" viewBox="-.25 -.25 11.5 11.5" role="img" aria-label="Game board"></svg><div id="shout" aria-hidden="true"></div></div>
+  <div id="wrap"><svg id="board" viewBox="-.25 -.25 11.5 11.5" role="img" aria-label="Game board"></svg><div id="podium" hidden></div><div id="throw" hidden><div class="die" data-half="48"></div></div><div id="shout" aria-hidden="true"></div></div>
   <div class="row" id="bottom"></div>
   <section id="lobby" hidden>
     <label for="name">Your name</label>
@@ -35,11 +35,12 @@
   <section id="tray" hidden>
     <p id="status" aria-live="polite"></p>
     <div id="controls">
-      <div id="scene"><div id="die"></div></div>
+      <div id="scene"><div class="die" data-half="32"></div></div>
       <button class="big" id="roll">Roll the dice</button>
+      <button id="emo" aria-label="Emotes" aria-expanded="false"></button>
     </div>
     <div id="extra"></div>
-    <div id="react" role="group" aria-label="Send a reaction"></div>
+    <div id="react" role="group" aria-label="Send an emote" hidden></div>
   </section>
 </main>
 
@@ -50,6 +51,8 @@
 </main>
 <div id="toast" role="status"></div>
 <div id="offline" hidden>Connecting… this can take up to a minute the first time</div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="air" aria-hidden="true"></div><div id="flash" aria-hidden="true"></div>
+<script src="/fx.js"></script>
 <script src="/game.js"></script>
 </body>
 </html>
