@@ -2,7 +2,14 @@
 // Looks and noise: pawns, emotes, particles, sounds. Knows nothing about the rules.
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Some phones ask for less motion (an accessibility setting, on some Androids also battery saver). Respect it, but let the player decide.
+const lessMotion = matchMedia('(prefers-reduced-motion:reduce)').matches, calm = lessMotion && store.get('motion') !== '1';
+document.documentElement.classList.toggle('calm', calm);
+for (const b of document.querySelectorAll('.motion')) {
+  b.hidden = !lessMotion || (!calm && b.parentNode.id !== 'home');
+  b.textContent = calm ? 'Animations are off. Turn them on' : 'Turn animations off';
+  b.onclick = () => { store.set('motion', calm ? '1' : '0'); location.reload(); };
+}
 const rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.floor(Math.random() * a.length)];
 const INK = '#1f1512';
 const COL = [['#ffc400', '#b57a00', '#ffe894'], ['#1e9e4a', '#0c6029', '#7ddc9b'], ['#e0262f', '#8a0e16', '#ff9a96'], ['#3a3a40', '#121215', '#9a9aa6']];
@@ -35,11 +42,12 @@ const EMOTES = [
 
 // ---------- particles ----------
 const cv = $('fx'), cx = cv.getContext('2d');
-let bits = [], running = false, last = 0;
+let bits = [], running = false, last = 0, most = 420, slow = 0;
 function size() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener('resize', size); size();
-function add(b) { if (calm || document.hidden) return; if (bits.length < 420) bits.push({ t: 0, rot: rnd(0, 6), spin: rnd(-.25, .25), g: .28, drag: .985, ...b }); if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+function add(b) { if (calm || document.hidden) return; if (bits.length < most) bits.push({ t: 0, rot: rnd(0, 6), spin: rnd(-.25, .25), g: .28, drag: .985, ...b }); if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
 function tick(now) {
+  slow = now - last > 30 ? slow + 1 : Math.max(0, slow - .5); if (slow > 12) { most = Math.max(120, most * .7); slow = 0; }   // fewer particles on slower phones
   const k = Math.max(0, Math.min((now - last) / 16.7, 3)); last = now;   // the first frame can be stamped before add()
   cx.clearRect(0, 0, innerWidth, innerHeight);
   bits = bits.filter(b => (b.t += k) < b.life && b.y < innerHeight + 40);

@@ -7,6 +7,7 @@
 <meta name="description" content="Tap to join the game. Two to four players, each on their own phone.">
 <meta property="og:title" content="Mensch ärgere dich nicht">
 <meta property="og:description" content="Tap to join the game. Two to four players, each on their own phone.">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#8f1420">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -17,10 +18,12 @@
   <p>Start a game and send the link to your friends. Everyone plays on their own phone.</p>
   <button class="big" id="create">Start a new game</button>
   <button class="plain" id="resume" hidden></button>
+  <button class="motion" hidden></button>
 </main>
 
 <main id="room" hidden>
   <header><h2>Mensch ärgere dich nicht</h2><button id="sound" aria-label="Sound on or off"></button></header>
+  <button class="motion" hidden></button>
   <div class="row" id="top"></div>
   <div id="wrap"><svg id="board" viewBox="-.25 -.25 11.5 11.5" role="img" aria-label="Game board"></svg><div id="podium" hidden></div><div id="throw" hidden><div class="die" data-half="48"></div></div><div id="shout" aria-hidden="true"></div></div>
   <div class="row" id="bottom"></div>
